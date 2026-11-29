@@ -155,7 +155,16 @@ jobs:
           # One draft per framework: v<version> with the net8.0 zip for Lidarr 3.x, and v<version>-net10.0 with the
           # net10.0 zip for Lidarr 4.x. Lidarr reads "1.1.7.0-net10.0" as version 1.1.7.0 with the suffix net10.0,
           # which ranks just below a plain 1.1.7.0, so an installed 1.1.7.0 shows no false update and 1.1.7.1 still does.
-          for fw in net8.0 net10.0; do
+          # matrix-runout fork: only the Lidarr 4.x release is published, and published straight away rather than as a
+          # draft. Lidarr 3.x users install from allquiet-hub, so two owners never offer the same build.
+          if [ "${{ github.repository }}" = "matrix-runout/Lidarr.Plugin.Slskd" ]; then
+            frameworks="net10.0"
+            draft=""
+          else
+            frameworks="net8.0 net10.0"
+            draft="--draft"
+          fi
+          for fw in $frameworks; do
             if [ "$fw" = net8.0 ]; then
               TAG=v${{ env.PLUGIN_VERSION }}
               title="Slskd Plugin (Lidarr 3.x)"
@@ -207,7 +216,7 @@ jobs:
               --target "$GITHUB_REF_NAME" \
               --title "$title" \
               --notes-file "release-notes.$fw.md" \
-              --draft \
+              $draft \
               --prerelease \
               "$PLUGIN_NAME.$fw.zip"
           done
