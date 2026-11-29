@@ -24,10 +24,20 @@ authentication enabled either way.
 
 ## Installation
 
-1. In Lidarr, go to **System > Plugins**.
-2. Paste `https://github.com/allquiet-hub/Lidarr.Plugin.Slskd` into the GitHub URL field and press
+> [!NOTE]
+> This is a fork of [allquiet-hub/Lidarr.Plugin.Slskd](https://github.com/allquiet-hub/Lidarr.Plugin.Slskd)
+> that publishes the **Lidarr 4.x** build until the original does (see
+> [allquiet-hub PR #23](https://github.com/allquiet-hub/Lidarr.Plugin.Slskd/pull/23)). It publishes no
+> Lidarr 3.x build: on Lidarr 3.x, install from `https://github.com/allquiet-hub/Lidarr.Plugin.Slskd`.
+
+1. In Lidarr 4.x, go to **System > Plugins**.
+2. Paste `https://github.com/matrix-runout/Lidarr.Plugin.Slskd` into the GitHub URL field and press
    **Install**.
 3. Restart Lidarr when prompted.
+
+Lidarr keeps each plugin in a folder named after its GitHub owner, so this fork and the original
+don't replace each other. If the original is installed, uninstall it and restart Lidarr before you
+install this fork. Lidarr keeps your indexer and download client settings.
 
 ## Configuration
 
